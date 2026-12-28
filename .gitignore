@@ -1,0 +1,12 @@
+# Environment variables and secrets
+.env
+
+# Maven build output
+target/
+
+# IDE files
+.vscode/
+.idea/
+
+# Java compiled files
+*.class
