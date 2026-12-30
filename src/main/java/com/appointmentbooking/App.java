@@ -7,6 +7,7 @@ import com.appointmentbooking.controllers.LoginController;
 import com.appointmentbooking.controllers.RegistrationController;
 import com.appointmentbooking.models.User;
 import com.appointmentbooking.services.AuthenticationService;
+import com.appointmentbooking.views.CustomerDashboard;
 import com.appointmentbooking.views.LoginFrame;
 import com.appointmentbooking.views.RegistrationFrame;
 
@@ -57,13 +58,7 @@ public class App {
 
             // admin dashboard will be opened here
         }else if("CUSTOMER".equals(user.getRole())){
-
-        JOptionPane.showMessageDialog(
-                            null,
-                            "Welcome, " + user.getFullname() + " (Customer)"
-                    );
-
-                    // Customer dashboard will be opened here.
+            new CustomerDashboard(user).setVisible(true);
             }
 
     }
