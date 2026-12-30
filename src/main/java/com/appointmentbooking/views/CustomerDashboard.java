@@ -24,6 +24,7 @@ import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.concurrent.Callable;
 import java.util.function.Consumer;
 
@@ -41,17 +42,14 @@ public class CustomerDashboard extends JFrame implements CustomerDashboardContro
 
     public CustomerDashboard(User currentUser) {
         this(Objects.requireNonNull(currentUser).getFullname(),
-                new ServiceDAO()::getAllActiveServices, null);
+                new ServiceDAO()::getAllActiveServices, CustomerDashboard::openDetails);
     }
 
-    /**
-     * For previews and tests. A null onSelect shows a placeholder until
-     * service details and booking are implemented.
-     */
+    /** For previews and tests. */
     public CustomerDashboard(String customerName, Callable<List<Service>> serviceLoader,
                              Consumer<Service> onSelect) {
         super("Service Appointment Booking");
-        this.onSelect = onSelect != null ? onSelect : this::showPlaceholder;
+        this.onSelect = Objects.requireNonNull(onSelect, "onSelect");
         this.controller = new CustomerDashboardController(this, serviceLoader);
 
         JLabel welcome = ServiceCard.label(
@@ -134,8 +132,13 @@ public class CustomerDashboard extends JFrame implements CustomerDashboardContro
         cards.repaint();
     }
 
-    private void showPlaceholder(Service service) {
-        JOptionPane.showMessageDialog(this, "Service details are not built yet.");
+    private static void openDetails(Service selected) {
+        ServiceDAO dao = new ServiceDAO();
+        new ServiceDetailsFrame(selected,
+                () -> dao.getActiveServiceById(selected.getServiceId()),
+                latest -> JOptionPane.showMessageDialog(
+                        null, "Booking is not available yet.")
+        ).setVisible(true);
     }
 
     @Override
@@ -146,7 +149,7 @@ public class CustomerDashboard extends JFrame implements CustomerDashboardContro
 
     /** Fits the window's width and scrolls only vertically. */
     private static final class WidthTrackingPanel extends JPanel implements Scrollable {
-        WidthTrackingPanel(JPanel content) {
+        WidthTrackingPanel(javax.swing.JComponent content) {
             super(new BorderLayout());
             add(content, BorderLayout.NORTH);
         }
