@@ -1,5 +1,4 @@
-
-package views;
+package com.appointmentbooking.views;
 
 import javax.swing.*;
 import java.awt.*;
