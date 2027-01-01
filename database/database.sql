@@ -36,6 +36,7 @@ CREATE TABLE services(
     description         TEXT,
     price               NUMERIC(10,2) NOT NULL CHECK(price >= 0),
     duration_min        INT NOT NULL CHECK (duration_min > 0),
+    image_url           VARCHAR(500),
     is_active           BOOLEAN NOT NULL DEFAULT TRUE,
     created_at          TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
